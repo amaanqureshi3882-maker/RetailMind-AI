@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RetailMind AI | Retail Intelligence</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --background: #080d19;
+    --sidebar: #0d1424;
+    --card: #111b2d;
+    --border: #243047;
+    --primary: #2dd4bf;
+    --purple: #818cf8;
+    --blue: #38bdf8;
+    --yellow: #fbbf24;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 40px;
+    letter-spacing: 1.5px;
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 15px 12px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    text-align: left;
+    transition: 0.25s;
+    font-size: 13px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--primary);
+}
+
+.nav-button svg {
+    width: 19px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+select,
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 11px 14px;
+    outline: none;
+}
+
+select:focus,
+input:focus {
+    border-color: var(--primary);
+}
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(45,212,191,0.18),
+            transparent 55%
+        ),
+        linear-gradient(120deg, #17243b, #101929);
+    border: 1px solid #30425c;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary);
+    background: rgba(45,212,191,0.12);
+    border: 1px solid rgba(45,212,191,0.2);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    margin: 18px 0 12px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+    color: #042f2e;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: 0.25s;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px #2dd4bf33;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    transition: border-color 0.25s;
+    min-width: 0;
+}
+
+.card:hover {
+    border-color: #396575;
+}
+
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.kpi-icon {
+    padding: 11px;
+    background: #2dd4bf15;
+    border-radius: 12px;
+    color: var(--primary);
+    display: flex;
+}
+
+.kpi-value {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 20px 0 10px;
+}
+
+.small-text {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.equal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 17px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+tbody tr:hover {
+    background: #1b2940;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.insight-card {
+    border-left: 3px solid var(--primary);
+    margin-bottom: 18px;
+}
+
+.insight-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.insight-number {
+    color: var(--primary);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 8px;
+    background: #263449;
+    border-radius: 10px;
+    margin: 12px 0 25px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--primary);
+}
+
+.flex-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.slider-group {
+    margin: 25px 0;
+}
+
+.slider-group label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.slider-group strong {
+    color: var(--primary);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+}
+
+.heatmap {
+    display: grid;
+    grid-template-columns: 45px repeat(12, 1fr);
+    gap: 6px;
+    margin-top: 25px;
+}
+
+.heat-cell {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.heat-cell:hover {
+    transform: scale(1.15);
+    outline: 1px solid white;
+}
+
+.heat-label {
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.pipeline-icon {
+    background: #2dd4bf15;
+    color: var(--primary);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+}
+
+.demo-notice {
+    border: 1px solid #594820;
+    background: #fbbf240b;
+    color: #fbbf24;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    padding: 30px 0 10px;
+}
+
+@media(max-width: 1100px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .chart-grid,
+    .equal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+    .logo {
+        font-size: 19px;
+    }
+    .logo-text,
+    .subtitle,
+    .nav-label,
+    .nav-button span,
+    .sidebar-footer {
+        display: none;
+    }
+    .nav-button {
+        justify-content: center;
+        padding: 14px 8px;
+    }
+    .main {
+        margin-left: 65px;
+        padding: 15px;
+    }
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .hero {
+        padding: 22px;
+    }
+    .card {
+        padding: 15px;
+    }
+    .kpi-value {
+        font-size: 20px;
+    }
+    .kpi-grid {
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Retail<span>Mind</span> AI
+    </div>
+
+    <div class="subtitle">INTELLIGENCE PLATFORM</div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-button active" data-page="overview" title="Overview">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Overview</span>
+    </button>
+
+    <button class="nav-button" data-page="sales" title="Sales Analytics">
+        <i data-lucide="chart-no-axes-combined"></i>
+        <span>Sales Analytics</span>
+    </button>
+
+    <button class="nav-button" data-page="products" title="Products">
+        <i data-lucide="package"></i>
+        <span>Product Intelligence</span>
+    </button>
+
+    <button class="nav-button" data-page="customers" title="Customers">
+        <i data-lucide="users"></i>
+        <span>Customer Intelligence</span>
+    </button>
+
+    <div class="nav-label">INTELLIGENCE</div>
+
+    <button class="nav-button" data-page="ml" title="Machine Learning">
+        <i data-lucide="brain-circuit"></i>
+        <span>ML Studio</span>
+    </button>
+
+    <button class="nav-button" data-page="insights" title="Smart Insights">
+        <i data-lucide="sparkles"></i>
+        <span>Smart Insights</span>
+    </button>
+
+    <button class="nav-button" data-page="campaign" title="Campaign Lab">
+        <i data-lucide="target"></i>
+        <span>Campaign Lab</span>
+    </button>
+
+    <button class="nav-button" data-page="quality" title="Data Quality">
+        <i data-lucide="shield-check"></i>
+        <span>Data Quality</span>
+    </button>
+
+    <div class="sidebar-footer">
+        <strong style="color:#2dd4bf">RetailMind AI</strong>
+        <br><br>
+        Synapse Hackathon
+        <br>
+        Retail Intelligence
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <div class="breadcrumb">
+                Workspace / Analytics
+            </div>
+            <h2 id="pageTitle">Executive Overview</h2>
+        </div>
+
+        <div class="filters" id="globalFilters">
+            <label style="color:var(--muted);font-size:12px;align-self:center">From</label>
+            <input type="date" id="startDateFilter" aria-label="Start date">
+            <label style="color:var(--muted);font-size:12px;align-self:center">To</label>
+            <input type="date" id="endDateFilter" aria-label="End date">
+            <!-- Kept hidden for compatibility with the existing dashboard scripts. -->
+            <select id="yearFilter" style="display:none">
+                <option value="all">All Years</option>
+                <option value="2010">2010</option>
+                <option value="2011">2011</option>
+            </select>
+
+            <select id="countryFilter">
+                <option value="all">All Markets</option>
+                <option value="UK">United Kingdom</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="demo-notice">
+        Connecting to Python analytics backend...
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <section id="overview" class="section active">
+
+        <div class="hero">
+            <div class="tag">RETAIL INTELLIGENCE PLATFORM</div>
+
+            <h1>
+                Turn data into
+                <span>smarter decisions.</span>
+            </h1>
+
+            <p>
+                Unlock customer intelligence, discover revenue
+                opportunities and transform retail transactions
+                into actionable business strategies.
+            </p>
+
+            <button class="primary-button"
+                    onclick="navigate('insights')">
+                Explore Smart Insights →
+            </button>
+        </div>
+
+        <div class="kpi-grid" id="overviewMetrics"></div>
+
+        <div class="chart-grid">
+
+            <div class="card">
+                <h3>Revenue Performance</h3>
+                <p class="small-text">Monthly revenue trends</p>
+
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Customer Segmentation</h3>
+                <p class="small-text">Historical customer groups</p>
+
+                <div class="chart-container">
+                    <canvas id="segmentChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <div class="flex-row">
+                <h3>Top Performing Products</h3>
+
+                <button class="primary-button"
+                        style="margin:0"
+                        onclick="navigate('products')">
+                    View Products
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Revenue</th>
+                            <th>Units Sold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overviewProducts"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SALES ANALYTICS -->
+
+    <section id="sales" class="section">
+
+        <div class="kpi-grid" id="salesMetrics"></div>
+
+        <div class="card" style="margin-bottom:22px">
+            <h3>Monthly Revenue Intelligence</h3>
+            <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="equal-grid">
+            <div class="card">
+                <h3>Revenue by Market</h3>
+                <div class="chart-container">
+                    <canvas id="countryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Market Contribution</h3>
+                <div id="marketProgress" style="margin-top:25px"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section id="products" class="section">
+
+        <div class="card">
+
+            <div class="flex-row">
+                <h3>Product Leaderboard</h3>
+
+                <div class="filters">
+                    <input type="text"
+                           id="productSearch"
+                           placeholder="Search products...">
+
+                    <select id="productSort">
+                        <option value="revenue">By Revenue</option>
+                        <option value="quantity">By Quantity</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Product</th>
+                            <th>Revenue</th>
+                            <th>Units Sold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable"></tbody>
+                </table>
+            </div>
+
+            <button class="primary-button"
+                    onclick="downloadProducts()">
+                Export Product Report
+            </button>
+
+        </div>
+
+        <div class="card" style="margin-top:22px">
+            <h3>Sales Activity Heatmap</h3>
+            <p class="small-text">
+                Illustrative shopping activity by weekday and hour.
+                Brighter cells represent higher activity.
+            </p>
+            <div class="heatmap" id="heatmap"></div>
+        </div>
+
+    </section>
+
+    <!-- CUSTOMERS -->
+
+    <section id="customers" class="section">
+
+        <div class="equal-grid">
+
+            <div class="card">
+                <h3>Customer Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="customerChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Customer Segment Profiles</h3>
+                <div id="customerProgress"
+                     style="margin-top:25px"></div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>RFM Intelligence</h3>
+
+            <div class="kpi-grid" id="rfmMetrics" style="margin-top:18px"></div>
+
+            <div class="equal-grid">
+                <div class="card">
+                    <h3>Customer Segments</h3>
+                    <p class="small-text">Number of customers in each RFM group</p>
+                    <div class="chart-container">
+                        <canvas id="rfmSegmentChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Segment Summary</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Segment</th><th>Customers</th><th>Avg. Recency</th><th>Avg. Frequency</th><th>Avg. Monetary</th></tr></thead>
+                            <tbody id="rfmTableBody"><tr><td colspan="5">Waiting for RFM results from Python...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:20px">
+                <h3>Customer-level RFM sample</h3>
+                <p class="small-text">First 20 customers from the selected date and country filters.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Customer ID</th><th>Segment</th><th>Recency (days)</th><th>Frequency</th><th>Monetary</th></tr></thead>
+                        <tbody id="rfmCustomerBody"><tr><td colspan="5">Waiting for RFM results from Python...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="small-text" style="margin-top:20px">
+                Recency measures days since the last purchase.
+                Frequency measures purchase count.
+                Monetary measures historical customer spending.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- MACHINE LEARNING -->
+
+    <section id="ml" class="section">
+
+        <div class="hero">
+            <div class="tag">MACHINE LEARNING STUDIO</div>
+            <h1>Understand customer <span>behaviour.</span></h1>
+            <p>
+                Visualize customer clusters and explore
+                purchasing patterns using RFM features.
+            </p>
+        </div>
+
+        <div class="card" style="margin-bottom:22px">
+            <h3>Customer Cluster Visualization</h3>
+            <p class="small-text">Synthetic demonstration points</p>
+
+            <div class="chart-container" style="height:400px">
+                <canvas id="clusterChart"></canvas>
+            </div>
+        </div>
+
+        <div class="equal-grid">
+            <div class="card">
+                <h3>Elbow Method</h3>
+                <div class="chart-container">
+                    <canvas id="elbowChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Model Evaluation</h3>
+
+                <p class="small-text" style="margin-top:20px">
+                    Algorithm
+                </p>
+                <div class="kpi-value">K-Means</div>
+
+                <p class="small-text">Demo Clusters</p>
+                <div class="kpi-value">4</div>
+
+                <p class="small-text">
+                    Silhouette score: awaiting actual model output.
+                </p>
+
+                <p class="small-text" style="margin-top:15px">
+                    Elbow values are illustrative, not measured
+                    model performance.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SMART INSIGHTS + SALES FORECAST -->
+
+    <section id="insights" class="section">
+        <div class="hero">
+            <div class="tag">BUSINESS DECISION SUPPORT</div>
+            <h1>From insights <span>to action.</span></h1>
+            <p>Business signals and a 30-day sales outlook calculated from the selected real transaction data.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:22px">
+            <div class="flex-row">
+                <div>
+                    <h3>Automated Business Insights</h3>
+                    <p class="small-text">Updates automatically when the date or country filters change.</p>
+                </div>
+                <span class="tag">DATA-DRIVEN</span>
+            </div>
+            <div id="liveInsights" class="equal-grid" style="margin-top:18px">
+                <p class="small-text">Waiting for Python analysis...</p>
+            </div>
+            <p class="small-text" style="margin-top:14px">These are rule-based analytical insights derived from the selected transactions, not text generated by a large language model.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:22px">
+            <div class="flex-row">
+                <div>
+                    <h3>30-Day Sales Forecast</h3>
+                    <p class="small-text">A simple linear-trend baseline using daily sales from the selected date and market filters.</p>
+                </div>
+                <span class="tag">30-DAY OUTLOOK</span>
+            </div>
+            <div class="kpi-grid" id="forecastMetrics" style="margin:18px 0"></div>
+            <div class="chart-container" style="height:360px">
+                <canvas id="forecastChart"></canvas>
+            </div>
+            <div class="flex-row" style="margin-top:16px">
+                <p class="small-text" id="forecastNote">Forecast will appear after the backend responds.</p>
+                <button class="primary-button" id="downloadForecastBtn" style="margin:0" disabled>Download Forecast CSV</button>
+            </div>
+        </div>
+
+        <div class="card insight-card">
+            <div class="insight-number">NEXT STEP</div>
+            <h3>Turn a signal into an experiment</h3>
+            <p>Use the Campaign Lab to model a retention or product-promotion scenario. Treat the forecast as an estimate, not a guaranteed sales target.</p>
+            <button class="primary-button" onclick="navigate('campaign')">Open Campaign Lab →</button>
+        </div>
+    </section>
+
+    <!-- CAMPAIGN SIMULATOR -->
+
+    <section id="campaign" class="section">
+
+        <div class="hero">
+            <div class="tag">INTERACTIVE BUSINESS SIMULATOR</div>
+            <h1>Campaign <span>Lab.</span></h1>
+            <p>
+                Experiment with campaign assumptions
+                and estimate potential financial outcomes.
+            </p>
+        </div>
+
+        <div class="equal-grid">
+
+            <div class="card">
+                <h3>Campaign Configuration</h3>
+
+                <div class="slider-group">
+                    <label>
+                        Target Customers
+                        <strong id="audienceValue">500</strong>
+                    </label>
+                    <input type="range" id="audience"
+                           min="100" max="5000"
+                           step="100" value="500">
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        Expected Response Rate
+                        <strong id="responseValue">10%</strong>
+                    </label>
+                    <input type="range" id="response"
+                           min="0" max="50" value="10">
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        Cost per Customer
+                        <strong id="costValue">£1</strong>
+                    </label>
+                    <input type="range" id="cost"
+                           min="0" max="20"
+                           step="0.5" value="1">
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        Revenue per Response
+                        <strong id="orderValue">£35</strong>
+                    </label>
+                    <input type="range" id="order"
+                           min="5" max="200"
+                           step="5" value="35">
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h3>Estimated Campaign Results</h3>
+                <div class="chart-container">
+                    <canvas id="campaignChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="kpi-grid" id="campaignMetrics"></div>
+
+        <p class="small-text">
+            These are hypothetical scenario calculations,
+            not machine learning predictions. Revenue less
+            campaign cost excludes product and operating costs.
+        </p>
+
+    </section>
+
+    <!-- DATA QUALITY -->
+
+    <section id="quality" class="section">
+
+        <div class="card">
+            <h3>Data Processing Pipeline</h3>
+
+            <div id="pipeline"></div>
+        </div>
+
+        <div class="card" style="margin-top:22px">
+            <h3>Dataset Transparency</h3>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Dataset</td>
+                        <td>UCI Online Retail II</td>
+                    </tr>
+                    <tr>
+                        <td>Historical Period</td>
+                        <td>2009–2011</td>
+                    </tr>
+                    <tr>
+                        <td>Currency</td>
+                        <td>GBP (£)</td>
+                    </tr>
+                    <tr>
+                        <td>Cleaning Statistics</td>
+                        <td>Awaiting backend integration</td>
+                    </tr>
+                    <tr>
+                        <td>Model Outputs</td>
+                        <td>Awaiting backend integration</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="small-text" style="margin-top:20px">
+                Historical patterns do not guarantee future
+                behaviour. Revenue is not equivalent to profit.
+                Missing customer identifiers and cleaning decisions
+                may affect the analysis.
+            </p>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        RetailMind AI © 2026 · Synapse Hackathon · Frontend Prototype
+    </footer>
+
+</main>
+
+<script>
+
+// =====================================
+// DEMONSTRATION DATA
+// Replace with actual backend responses
+// =====================================
+
+const products = [
+    {
+        name: "White Hanging Heart Holder",
+        revenue: 184200,
+        quantity: 91757
+    },
+    {
+        name: "Jumbo Bag Red Retrospot",
+        revenue: 152800,
+        quantity: 74224
+    },
+    {
+        name: "Assorted Colour Bird Ornament",
+        revenue: 123400,
+        quantity: 78234
+    },
+    {
+        name: "Party Bunting",
+        revenue: 109800,
+        quantity: 48210
+    },
+    {
+        name: "Pack of 60 Pink Cake Cases",
+        revenue: 98600,
+        quantity: 54592
+    }
+];
+
+const segmentNames = [
+    "Champions",
+    "Loyal Customers",
+    "Potential Loyalists",
+    "At Risk"
+];
+
+const segmentValues = [28, 34, 23, 15];
+
+const colors = [
+    "#2dd4bf",
+    "#818cf8",
+    "#38bdf8",
+    "#fbbf24"
+];
+
+const months = [
+    "Jan", "Feb", "Mar", "Apr",
+    "May", "Jun", "Jul", "Aug",
+    "Sep", "Oct", "Nov", "Dec"
+];
+
+const revenue2010 = [
+    220000, 245000, 310000, 280000,
+    340000, 320000, 350000, 290000,
+    390000, 460000, 570000, 380000
+];
+
+const revenue2011 = [
+    310000, 280000, 390000, 350000,
+    420000, 380000, 440000, 360000,
+    520000, 610000, 720000, 310000
+];
+
+const marketNames = [
+    "United Kingdom",
+    "Germany",
+    "France",
+    "Other Markets"
+];
+
+const marketShares = [82, 8, 6, 4];
+
+const charts = {};
+
+let currentPage = "overview";
+
+const money = value =>
+    new Intl.NumberFormat("en-GB", {
+        style: "currency",
+        currency: "GBP",
+        maximumFractionDigits: 0
+    }).format(value);
+
+const number = value =>
+    Math.round(value).toLocaleString("en-GB");
+
+Chart.defaults.color = "#94a3b8";
+Chart.defaults.font.family = "Inter";
+Chart.defaults.borderColor = "#243047";
+
+// =====================================
+// NAVIGATION
+// =====================================
+
+const pageTitles = {
+    overview: "Executive Overview",
+    sales: "Sales Analytics",
+    products: "Product Intelligence",
+    customers: "Customer Intelligence",
+    ml: "Machine Learning Studio",
+    insights: "Smart Business Insights",
+    campaign: "Campaign Lab",
+    quality: "Data Quality"
+};
+
+function navigate(page) {
+
+    currentPage = page;
+
+    document.querySelectorAll(".section")
+        .forEach(section => {
+            section.classList.remove("active");
+        });
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-button")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+        });
+
+    document.getElementById("pageTitle")
+        .textContent = pageTitles[page];
+
+    document.getElementById("globalFilters")
+        .style.display =
+        ["overview", "sales"].includes(page)
+        ? "flex" : "none";
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+
+    requestAnimationFrame(() => {
+        renderPageCharts(page);
+    });
+}
+
+document.querySelectorAll(".nav-button")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            navigate(button.dataset.page);
+        });
+    });
+
+// =====================================
+// KPI CARDS
+// =====================================
+
+function metricCard(label, value, icon, color, note) {
+
+    return `
+        <div class="card">
+            <div class="kpi-top">
+                <span class="kpi-label">${label}</span>
+                <div class="kpi-icon" style="color:${color}">
+                    <i data-lucide="${icon}"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">${value}</div>
+
+            <div class="small-text">${note}</div>
+        </div>
+    `;
+}
+
+function getFilteredData() {
+
+    const year =
+        document.getElementById("yearFilter").value;
+
+    const country =
+        document.getElementById("countryFilter").value;
+
+    const countryFactor = {
+        all: 1,
+        UK: 0.82,
+        Germany: 0.08,
+        France: 0.06
+    }[country];
+
+    let monthly;
+
+    if (year === "2010") {
+        monthly = revenue2010;
+    } else if (year === "2011") {
+        monthly = revenue2011;
+    } else {
+        monthly = revenue2010.map(
+            (value, index) =>
+                value + revenue2011[index]
+        );
+    }
+
+    monthly = monthly.map(
+        value => value * countryFactor
+    );
+
+    const revenue = monthly.reduce(
+        (total, value) => total + value, 0
+    );
+
+    const yearFactor = year === "all" ? 1 : 0.5;
+
+    const orders = Math.round(
+        36920 * yearFactor * countryFactor
+    );
+
+    const customers = Math.round(
+        5878 * yearFactor * countryFactor
+    );
+
+    return {
+        monthly,
+        revenue,
+        orders,
+        customers,
+        average: orders ? revenue / orders : 0
+    };
+}
+
+function updateMetrics() {
+
+    const data = getFilteredData();
+
+    const html = [
+        metricCard(
+            "Total Revenue",
+            money(data.revenue),
+            "wallet",
+            colors[0],
+            "Selected demo period"
+        ),
+        metricCard(
+            "Total Orders",
+            number(data.orders),
+            "shopping-cart",
+            colors[1],
+            "Estimated demo orders"
+        ),
+        metricCard(
+            "Total Customers",
+            number(data.customers),
+            "users",
+            colors[2],
+            "Estimated demo customers"
+        ),
+        metricCard(
+            "Average Order Value",
+            money(data.average),
+            "trending-up",
+            colors[3],
+            "Revenue per order"
+        )
+    ].join("");
+
+    document.getElementById("overviewMetrics")
+        .innerHTML = html;
+
+    document.getElementById("salesMetrics")
+        .innerHTML = html;
+
+    lucide.createIcons();
+}
+
+// =====================================
+// CHARTS
+// =====================================
+
+function createChart(id, config) {
+
+    if (charts[id]) {
+        charts[id].destroy();
+    }
+
+    charts[id] = new Chart(
+        document.getElementById(id),
+        config
+    );
+}
+
+function revenueChart(id) {
+
+    const data = getFilteredData();
+
+    const canvas = document.getElementById(id);
+    const context = canvas.getContext("2d");
+
+    const gradient = context.createLinearGradient(
+        0, 0, 0, 300
+    );
+
+    gradient.addColorStop(0, "#2dd4bf55");
+    gradient.addColorStop(1, "#2dd4bf00");
+
+    createChart(id, {
+        type: "line",
+        data: {
+            labels: months,
+            datasets: [{
+                label: "Revenue",
+                data: data.monthly,
+                borderColor: "#2dd4bf",
+                backgroundColor: gradient,
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3,
+                pointRadius: 3,
+                pointHoverRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+            plugins: {
+                legend: {display: false},
+                tooltip: {
+                    callbacks: {
+                        label: ctx =>
+                            money(ctx.parsed.y)
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {display: false}
+                },
+                y: {
+                    ticks: {
+                        callback: value =>
+                            "£" + value / 1000 + "k"
+                    }
+                }
+            }
+        }
+    });
+}
+
+function doughnutChart(id) {
+
+    createChart(id, {
+        type: "doughnut",
+        data: {
+            labels: segmentNames,
+            datasets: [{
+                data: segmentValues,
+                backgroundColor: colors,
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "72%",
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        padding: 18,
+                        usePointStyle: true
+                    }
+                }
+            }
+        }
+    });
+}
+
+function renderCountryChart() {
+
+    const year =
+        document.getElementById("yearFilter").value;
+
+    const country =
+        document.getElementById("countryFilter").value;
+
+    const total = (
+        year === "2010" ? revenue2010 :
+        year === "2011" ? revenue2011 :
+        revenue2010.concat(revenue2011)
+    ).reduce((sum, value) => sum + value, 0);
+
+    const selectedIndex = {
+        UK: 0,
+        Germany: 1,
+        France: 2
+    }[country];
+
+    const labels = country === "all"
+        ? marketNames
+        : [marketNames[selectedIndex]];
+
+    const values = country === "all"
+        ? marketShares.map(v => total * v / 100)
+        : [total * marketShares[selectedIndex] / 100];
+
+    createChart("countryChart", {
+        type: "bar",
+        data: {
+            labels,
+            datasets: [{
+                label: "Revenue",
+                data: values,
+                backgroundColor: colors,
+                borderRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            plugins: {
+                legend: {display: false},
+                tooltip: {
+                    callbacks: {
+                        label: ctx => money(ctx.parsed.x)
+                    }
+                }
+            }
+        }
+    });
+
+    renderProgress(
+        "marketProgress",
+        labels,
+        country === "all" ? marketShares : [100]
+    );
+}
+
+function renderClusterChart() {
+
+    const datasets = segmentNames.map(
+        (name, index) => ({
+            label: name,
+            backgroundColor: colors[index],
+            pointRadius: 4,
+            data: Array.from(
+                {length: 45},
+                (_, i) => ({
+                    x: 10 + index * 48
+                       + Math.sin(i * 7) * 10,
+                    y: Math.max(
+                        0,
+                        4500 - index * 1100
+                        + Math.cos(i * 5) * 500
+                    )
+                })
+            )
+        })
+    );
+
+    createChart("clusterChart", {
+        type: "scatter",
+        data: {datasets},
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Recency (Days)"
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: "Monetary Value (£)"
+                    }
+                }
+            }
+        }
+    });
+
+    createChart("elbowChart", {
+        type: "line",
+        data: {
+            labels: [1,2,3,4,5,6,7,8],
+            datasets: [{
+                label: "Illustrative Inertia",
+                data: [
+                    15000, 9000, 5800, 3200,
+                    2900, 2700, 2550, 2450
+                ],
+                borderColor: "#818cf8",
+                backgroundColor: "#818cf822",
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Number of Clusters"
+                    }
+                }
+            }
+        }
+    });
+}
+
+function renderPageCharts(page) {
+
+    if (page === "overview") {
+        revenueChart("revenueChart");
+        doughnutChart("segmentChart");
+    }
+
+    if (page === "sales") {
+        revenueChart("salesChart");
+        renderCountryChart();
+    }
+
+    if (page === "customers") {
+        doughnutChart("customerChart");
+    }
+
+    if (page === "ml") {
+        renderClusterChart();
+    }
+
+    if (page === "campaign") {
+        updateCampaign();
+    }
+}
+
+document.getElementById("yearFilter")
+    .addEventListener("change", refreshDashboard);
+
+document.getElementById("countryFilter")
+    .addEventListener("change", refreshDashboard);
+
+function refreshDashboard() {
+    updateMetrics();
+    renderPageCharts(currentPage);
+}
+
+// =====================================
+// PRODUCT SEARCH AND SORTING
+// =====================================
+
+function filteredProducts() {
+
+    const search =
+        document.getElementById("productSearch")
+        .value.toLowerCase();
+
+    const sort =
+        document.getElementById("productSort").value;
+
+    return products
+        .filter(product =>
+            product.name.toLowerCase().includes(search)
+        )
+        .sort((a, b) => b[sort] - a[sort]);
+}
+
+function renderProducts() {
+
+    const rows = filteredProducts();
+
+    document.getElementById("productTable")
+        .innerHTML = rows.length
+        ? rows.map((product, index) => `
+            <tr>
+                <td style="color:#2dd4bf">
+                    #${index + 1}
+                </td>
+                <td>${product.name}</td>
+                <td>${money(product.revenue)}</td>
+                <td>${number(product.quantity)}</td>
+            </tr>
+        `).join("")
+        : `<tr><td colspan="4">No products found.</td></tr>`;
+}
+
+document.getElementById("overviewProducts")
+    .innerHTML = products.map(product => `
+        <tr>
+            <td>${product.name}</td>
+            <td>${money(product.revenue)}</td>
+            <td>${number(product.quantity)}</td>
+        </tr>
+    `).join("");
+
+document.getElementById("productSearch")
+    .addEventListener("input", renderProducts);
+
+document.getElementById("productSort")
+    .addEventListener("change", renderProducts);
+
+function downloadProducts() {
+
+    const rows = filteredProducts();
+
+    const csv = [
+        "Product,Revenue,Quantity",
+        ...rows.map(p =>
+            `"${p.name.replaceAll('"', '""')}",${p.revenue},${p.quantity}`
+        )
+    ].join("\n");
+
+    const blob = new Blob(
+        [csv],
+        {type: "text/csv;charset=utf-8;"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "RetailMind_AI_Product_Report.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// =====================================
+// PROGRESS BARS
+// =====================================
+
+function renderProgress(id, labels, values) {
+
+    document.getElementById(id).innerHTML =
+        labels.map((label, index) => `
+            <div class="flex-row">
+                <span class="small-text">${label}</span>
+                <strong>${values[index]}%</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill"
+                    style="
+                        width:${values[index]}%;
+                        background:${colors[index % 4]}
+                    ">
+                </div>
+            </div>
+        `).join("");
+}
+
+renderProgress(
+    "customerProgress",
+    segmentNames,
+    segmentValues
+);
+
+// =====================================
+// SALES HEATMAP
+// =====================================
+
+function renderHeatmap() {
+
+    const days = [
+        "Mon","Tue","Wed","Thu","Fri","Sat","Sun"
+    ];
+
+    let html = "<div></div>";
+
+    for (let hour = 8; hour < 20; hour++) {
+        html += `
+            <div class="heat-label">${hour}:00</div>
+        `;
+    }
+
+    days.forEach((day, d) => {
+
+        html += `<div class="heat-label">${day}</div>`;
+
+        for (let h = 0; h < 12; h++) {
+
+            const intensity =
+                0.12 + ((d * 13 + h * 17) % 31) / 36;
+
+            html += `
+                <div class="heat-cell"
+                    style="
+                        background:rgba(
+                            45,212,191,${intensity}
+                        )
+                    "
+                    title="${day}, ${h + 8}:00 — Demo activity">
+                </div>
+            `;
+        }
+    });
+
+    document.getElementById("heatmap")
+        .innerHTML = html;
+}
+
+// =====================================
+// CAMPAIGN SIMULATOR
+// =====================================
+
+function updateCampaign() {
+
+    const audience = Number(
+        document.getElementById("audience").value
+    );
+
+    const response = Number(
+        document.getElementById("response").value
+    );
+
+    const cost = Number(
+        document.getElementById("cost").value
+    );
+
+    const order = Number(
+        document.getElementById("order").value
+    );
+
+    document.getElementById("audienceValue")
+        .textContent = audience;
+
+    document.getElementById("responseValue")
+        .textContent = response + "%";
+
+    document.getElementById("costValue")
+        .textContent = "£" + cost;
+
+    document.getElementById("orderValue")
+        .textContent = "£" + order;
+
+    const responses = audience * response / 100;
+    const campaignCost = audience * cost;
+    const revenue = responses * order;
+    const net = revenue - campaignCost;
+
+    document.getElementById("campaignMetrics")
+        .innerHTML = [
+            metricCard(
+                "Expected Responses",
+                number(responses),
+                "users",
+                colors[0],
+                "Scenario estimate"
+            ),
+            metricCard(
+                "Campaign Cost",
+                money(campaignCost),
+                "wallet",
+                colors[1],
+                "Estimated marketing cost"
+            ),
+            metricCard(
+                "Estimated Revenue",
+                money(revenue),
+                "trending-up",
+                colors[2],
+                "Hypothetical revenue"
+            ),
+            metricCard(
+                "Revenue Less Campaign Cost",
+                money(net),
+                "calculator",
+                net >= 0 ? colors[0] : "#f87171",
+                "Before other expenses"
+            )
+        ].join("");
+
+    createChart("campaignChart", {
+        type: "bar",
+        data: {
+            labels: [
+                "Cost",
+                "Revenue",
+                "Revenue less cost"
+            ],
+            datasets: [{
+                data: [campaignCost, revenue, net],
+                backgroundColor: [
+                    "#818cf8",
+                    "#2dd4bf",
+                    net >= 0 ? "#38bdf8" : "#f87171"
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {display: false},
+                tooltip: {
+                    callbacks: {
+                        label: ctx =>
+                            money(ctx.parsed.y)
+                    }
+                }
+            }
+        }
+    });
+
+    lucide.createIcons();
+}
+
+document.querySelectorAll('input[type="range"]')
+    .forEach(slider => {
+        slider.addEventListener(
+            "input",
+            updateCampaign
+        );
+    });
+
+// =====================================
+// DATA PROCESSING PIPELINE
+// =====================================
+
+const pipelineSteps = [
+    ["database", "Raw Transaction Ingestion"],
+    ["filter", "Missing Value Treatment"],
+    ["copy", "Duplicate Detection"],
+    ["receipt", "Cancelled Order Handling"],
+    ["layers", "RFM Feature Engineering"],
+    ["brain-circuit", "Customer Segmentation"],
+    ["chart-no-axes-combined", "Business Visualization"]
+];
+
+document.getElementById("pipeline")
+    .innerHTML = pipelineSteps.map((step, index) => `
+        <div class="pipeline-item">
+            <div class="pipeline-icon">
+                <i data-lucide="${step[0]}"></i>
+            </div>
+
+            <div>
+                <p class="small-text">STAGE ${index + 1}</p>
+                <strong>${step[1]}</strong>
+            </div>
+        </div>
+    `).join("");
+
+// =====================================
+// INITIALIZATION
+// =====================================
+
+updateMetrics();
+renderProducts();
+renderHeatmap();
+renderPageCharts("overview");
+lucide.createIcons();
+
+// =====================================
+// RETAILMIND AI - PYTHON BACKEND CONNECTION
+// Uses the existing yearFilter and countryFilter
+// =====================================
+
+const API_URL = "http://127.0.0.1:8000";
+let backendData = null;
+let backendDateLimits = null;
+let rfmData = null;
+let forecastRows = [];
+let forecastChartInstance = null;
+
+function renderLiveInsights(items) {
+    const host = document.getElementById("liveInsights");
+    if (!host) return;
+    if (!items || !items.length) {
+        host.innerHTML = '<p class="small-text">Not enough transaction data to generate insights for these filters.</p>';
+        return;
+    }
+    host.innerHTML = items.map((item, index) => `
+        <div class="card" style="padding:18px;border-left:4px solid ${colors[index % colors.length]}">
+            <div class="insight-number">${String(index + 1).padStart(2, "0")} / ${item.category || "BUSINESS SIGNAL"}</div>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <p class="small-text" style="margin-top:12px"><strong>Suggested action:</strong> ${item.action}</p>
+        </div>`).join("");
+    lucide.createIcons();
+}
+
+function renderForecast(data) {
+    const metricHost = document.getElementById("forecastMetrics");
+    const note = document.getElementById("forecastNote");
+    const canvas = document.getElementById("forecastChart");
+    const button = document.getElementById("downloadForecastBtn");
+    if (!metricHost || !canvas) return;
+
+    if (!data || !data.forecast || !data.forecast.length) {
+        metricHost.innerHTML = "";
+        note.textContent = (data && data.message) || "Forecast unavailable for this selection.";
+        button.disabled = true;
+        if (forecastChartInstance) { forecastChartInstance.destroy(); forecastChartInstance = null; }
+        return;
+    }
+
+    forecastRows = data.forecast;
+    metricHost.innerHTML = [
+        metricCard("Forecast Sales", money(data.forecast_total), "trending-up", colors[0], "Estimated next 30 days"),
+        metricCard("Daily Average", money(data.daily_average), "calendar-days", colors[1], "Average forecast per day"),
+        metricCard("Forecast Horizon", "30 days", "clock", colors[2], "After the selected period")
+    ].join("");
+
+    if (forecastChartInstance) forecastChartInstance.destroy();
+    const labels = (data.history || []).map(r => r.date).concat(data.forecast.map(r => r.date));
+    const actual = (data.history || []).map(r => Number(r.sales || 0)).concat(data.forecast.map(() => null));
+    const predicted = (data.history || []).map(() => null).concat(data.forecast.map(r => Number(r.predicted_sales || 0)));
+    forecastChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "line",
+        data: { labels, datasets: [
+            { label: "Actual daily sales", data: actual, borderColor: colors[0], backgroundColor: colors[0], borderWidth: 2, pointRadius: 0, tension: 0.25 },
+            { label: "Forecast daily sales", data: predicted, borderColor: colors[1], backgroundColor: colors[1], borderWidth: 2, borderDash: [6, 5], pointRadius: 1, tension: 0.25 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${money(ctx.parsed.y || 0)}` } } }, scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { beginAtZero: true, ticks: { callback: value => money(value) } } } }
+    });
+    note.textContent = `Based on ${(data.history || []).length} days of historical sales. This is a simple statistical trend estimate; actual sales may differ.`;
+    button.disabled = false;
+}
+
+async function loadIntelligenceFeatures(params) {
+    const [insightsResponse, forecastResponse] = await Promise.all([
+        fetch(`${API_URL}/api/insights?${params.toString()}`),
+        fetch(`${API_URL}/api/forecast?${params.toString()}`)
+    ]);
+    if (!insightsResponse.ok) throw new Error(`Insights API returned ${insightsResponse.status}`);
+    if (!forecastResponse.ok) throw new Error(`Forecast API returned ${forecastResponse.status}`);
+    const insightsData = await insightsResponse.json();
+    const forecastData = await forecastResponse.json();
+    renderLiveInsights(insightsData.insights || []);
+    renderForecast(forecastData);
+}
+
+async function loadBackendData() {
+    try {
+        // Get the real date range from the Python backend once.
+        if (!backendDateLimits) {
+            const filtersResponse = await fetch(`${API_URL}/api/filters`);
+            if (!filtersResponse.ok) {
+                throw new Error("Could not load filter options from the backend.");
+            }
+            backendDateLimits = await filtersResponse.json();
+        }
+
+        const startInput = document.getElementById("startDateFilter");
+        const endInput = document.getElementById("endDateFilter");
+        const selectedCountry = document.getElementById("countryFilter").value;
+
+        // Populate the date pickers with the real dataset limits on first load.
+        startInput.min = backendDateLimits.min_date;
+        startInput.max = backendDateLimits.max_date;
+        endInput.min = backendDateLimits.min_date;
+        endInput.max = backendDateLimits.max_date;
+        if (!startInput.value) startInput.value = backendDateLimits.min_date;
+        if (!endInput.value) endInput.value = backendDateLimits.max_date;
+
+        const startDate = startInput.value;
+        const endDate = endInput.value;
+        if (!startDate || !endDate) {
+            throw new Error("Please select both a start date and an end date.");
+        }
+        if (startDate > endDate) {
+            throw new Error("Start date cannot be later than end date.");
+        }
+
+        const params = new URLSearchParams({
+            start_date: startDate,
+            end_date: endDate
+        });
+
+        if (selectedCountry && selectedCountry !== "all") {
+            // The dropdown uses "UK", while the dataset uses "United Kingdom".
+            const countryName = selectedCountry === "UK"
+                ? "United Kingdom"
+                : selectedCountry;
+            params.append("countries", countryName);
+        }
+
+        const response = await fetch(
+            `${API_URL}/api/dashboard?${params.toString()}`
+        );
+
+        if (!response.ok) {
+            const details = await response.text();
+            throw new Error(`Dashboard API returned ${response.status}: ${details}`);
+        }
+
+        backendData = await response.json();
+
+        // Load RFM results using exactly the same date and country filters.
+        const rfmResponse = await fetch(`${API_URL}/api/rfm?${params.toString()}`);
+        if (!rfmResponse.ok) {
+            const details = await rfmResponse.text();
+            throw new Error(`RFM API returned ${rfmResponse.status}: ${details}. Add the RFM endpoint to api.py as described in the setup instructions.`);
+        }
+        rfmData = await rfmResponse.json();
+        renderRFM();
+
+        // Load automated insights and the 30-day forecast using identical filters.
+        await loadIntelligenceFeatures(params);
+
+        console.log("CONNECTED: REAL PYTHON DATA RECEIVED", backendData);
+        console.log("KPIs:", backendData.kpis);
+        console.log("Monthly Sales:", backendData.monthly_sales);
+        console.log("Top Products:", backendData.top_products);
+        console.log("Country Sales:", backendData.country_sales);
+
+        // Replace the illustrative dashboard values with real API results.
+        renderRealDashboard();
+
+        // Connection status: this confirms the API responds successfully.
+        const notice = document.querySelector(".demo-notice");
+        if (notice) {
+            notice.textContent =
+                "Python backend connected successfully. Real sales data has been received; dashboard visual integration is the next step.";
+            notice.style.color = "#2dd4bf";
+            notice.style.borderColor = "#2dd4bf";
+        }
+
+        return backendData;
+
+    } catch (error) {
+        console.error("RetailMind AI connection error:", error);
+        const notice = document.querySelector(".demo-notice");
+        if (notice) {
+            notice.textContent =
+                "Backend connection failed: " + error.message +
+                " — make sure FastAPI is running at http://127.0.0.1:8000.";
+        }
+    }
+}
+
+// Load real data on startup and whenever existing filters change.
+loadBackendData();
+
+document.getElementById("startDateFilter")
+    .addEventListener("change", loadBackendData);
+
+document.getElementById("endDateFilter")
+    .addEventListener("change", loadBackendData);
+
+document.getElementById("countryFilter")
+    .addEventListener("change", loadBackendData);
+
+
+document.getElementById("downloadForecastBtn")?.addEventListener("click", () => {
+    if (!forecastRows.length) return;
+    const header = "date,predicted_sales";
+    const lines = forecastRows.map(row => `${row.date},${Number(row.predicted_sales || 0).toFixed(2)}`);
+    const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "RetailMind_AI_30_Day_Sales_Forecast.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+});
+
+
+// =====================================
+// DISPLAY REAL PYTHON BACKEND RESULTS
+// =====================================
+function renderRealDashboard() {
+    if (!backendData) return;
+
+    const k = backendData.kpis;
+    const realMetrics = [
+        metricCard("Gross Sales", money(k.gross_sales || 0), "wallet", colors[0], "Actual cleaned transaction data"),
+        metricCard("Invoices", number(k.total_invoices || 0), "shopping-cart", colors[1], "Unique invoice numbers"),
+        metricCard("Customers", number(k.total_customers || 0), "users", colors[2], "Customers with an ID"),
+        metricCard("Units Sold", number(k.units_sold || 0), "package", colors[3], "Positive sale quantities")
+    ].join("");
+
+    document.getElementById("overviewMetrics").innerHTML = realMetrics;
+    document.getElementById("salesMetrics").innerHTML = realMetrics;
+
+    const productRows = (backendData.top_products || []).map((p, i) => `
+        <tr>
+            <td>${p.description || p.stock_code || "Unknown product"}</td>
+            <td>${money(p.sales || 0)}</td>
+            <td>${number(p.quantity || 0)}</td>
+        </tr>`).join("");
+    document.getElementById("overviewProducts").innerHTML = productRows || '<tr><td colspan="3">No product data for this selection.</td></tr>';
+
+    renderProducts();
+    renderPageCharts(currentPage);
+    lucide.createIcons();
+}
+
+// Use actual backend products in the Product Intelligence table.
+const demoFilteredProducts = filteredProducts;
+filteredProducts = function() {
+    if (!backendData) return demoFilteredProducts();
+    const search = document.getElementById("productSearch").value.toLowerCase();
+    const sort = document.getElementById("productSort").value;
+    return (backendData.top_products || [])
+        .map(p => ({
+            name: p.description || p.stock_code || "Unknown product",
+            revenue: Number(p.sales || 0),
+            quantity: Number(p.quantity || 0)
+        }))
+        .filter(p => p.name.toLowerCase().includes(search))
+        .sort((a, b) => sort === "revenue" ? b.revenue - a.revenue : b.quantity - a.quantity);
+};
+
+// Override revenue chart to plot actual monthly sales from Python.
+const demoRevenueChart = revenueChart;
+revenueChart = function(id) {
+    if (!backendData) return demoRevenueChart(id);
+    const rows = backendData.monthly_sales || [];
+    const labels = rows.map(r => {
+        const d = new Date(r.month);
+        return d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+    });
+    createChart(id, {
+        type: "line",
+        data: { labels, datasets: [{
+            label: "Actual Sales", data: rows.map(r => Number(r.sales || 0)),
+            borderColor: "#2dd4bf", backgroundColor: "#2dd4bf22",
+            fill: true, tension: 0.35, borderWidth: 3
+        }] },
+        options: { responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => money(ctx.parsed.y) } } }
+        }
+    });
+};
+
+// =====================================
+// LIVE RFM CUSTOMER INTELLIGENCE
+// =====================================
+function renderRFM() {
+    if (!rfmData) return;
+    const summary = rfmData.segment_summary || [];
+    const customers = rfmData.customer_sample || [];
+    const totals = rfmData.totals || {};
+
+    document.getElementById("rfmMetrics").innerHTML = [
+        metricCard("Customers Analysed", number(totals.customers || 0), "users", colors[0], "Customers with an ID"),
+        metricCard("Average Recency", number(totals.average_recency_days || 0) + " days", "calendar-clock", colors[1], "Days since last purchase"),
+        metricCard("Average Frequency", Number(totals.average_frequency || 0).toFixed(1), "repeat", colors[2], "Invoices per customer"),
+        metricCard("Total Monetary", money(totals.total_monetary || 0), "wallet", colors[3], "Customer sales value")
+    ].join("");
+
+    document.getElementById("rfmTableBody").innerHTML = summary.length
+        ? summary.map(row => `<tr><td>${row.segment}</td><td>${number(row.customers)}</td><td>${Number(row.avg_recency).toFixed(1)} days</td><td>${Number(row.avg_frequency).toFixed(1)}</td><td>${money(row.avg_monetary)}</td></tr>`).join("")
+        : '<tr><td colspan="5">No customers found for these filters.</td></tr>';
+
+    document.getElementById("rfmCustomerBody").innerHTML = customers.length
+        ? customers.map(row => `<tr><td>${row.customer_id}</td><td>${row.segment}</td><td>${number(row.recency)}</td><td>${number(row.frequency)}</td><td>${money(row.monetary)}</td></tr>`).join("")
+        : '<tr><td colspan="5">No customer-level RFM results.</td></tr>';
+
+    if (document.getElementById("rfmSegmentChart")) {
+        createChart("rfmSegmentChart", {
+            type: "doughnut",
+            data: { labels: summary.map(r => r.segment), datasets: [{ data: summary.map(r => r.customers), backgroundColor: colors, borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: "65%", plugins: { legend: { position: "bottom" } } }
+        });
+    }
+    lucide.createIcons();
+}
+
+// Use actual country totals returned by the API.
+renderCountryChart = function() {
+    if (!backendData) return;
+    const rows = backendData.country_sales || [];
+    const labels = rows.map(r => r.country);
+    const values = rows.map(r => Number(r.sales_value || 0));
+    createChart("countryChart", {
+        type: "bar",
+        data: { labels, datasets: [{ label: "Actual Sales", data: values, backgroundColor: colors, borderRadius: 7 }] },
+        options: { responsive: true, maintainAspectRatio: false, indexAxis: "y",
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => money(ctx.parsed.x) } } }
+        }
+    });
+    renderProgress("marketProgress", labels, values.map(v => values.reduce((a,b) => a+b, 0) ? Math.round(v / values.reduce((a,b) => a+b, 0) * 100) : 0));
+};
+
+</script>
+
+</body>
+</html>

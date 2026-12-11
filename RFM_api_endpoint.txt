@@ -1,0 +1,78 @@
+# =====================================
+# RFM CUSTOMER SEGMENTATION ENDPOINT
+# Paste this block at the END of your existing api.py
+# =====================================
+
+@app.get("/api/rfm")
+def get_rfm(
+    start_date: date,
+    end_date: date,
+    countries: list[str] = Query(default=[])
+):
+    # Use positive sales only; customers without an ID cannot be segmented.
+    filtered = sales_all[
+        sales_all["invoice_date"].dt.date.between(start_date, end_date)
+        & sales_all["customer_id"].notna()
+    ].copy()
+
+    if countries:
+        filtered = filtered[filtered["country"].isin(countries)]
+
+    if filtered.empty:
+        return {
+            "totals": {"customers": 0, "average_recency_days": 0,
+                       "average_frequency": 0, "total_monetary": 0},
+            "segment_summary": [],
+            "customer_sample": []
+        }
+
+    # Recency is measured against the day after the latest transaction
+    # in the selected filtered period. Frequency = distinct invoices.
+    reference_date = filtered["invoice_date"].max().normalize() + pd.Timedelta(days=1)
+    rfm = filtered.groupby("customer_id").agg(
+        last_purchase=("invoice_date", "max"),
+        frequency=("invoice", "nunique"),
+        monetary=("sales_value", "sum")
+    ).reset_index()
+
+    rfm["recency"] = (reference_date - rfm["last_purchase"].dt.normalize()).dt.days
+
+    # Rank-based 1–5 scores avoid qcut failures when many values are tied.
+    rfm["R"] = (1 + (1 - rfm["recency"].rank(method="average", pct=True)) * 4).round().clip(1, 5).astype(int)
+    rfm["F"] = (1 + rfm["frequency"].rank(method="average", pct=True) * 4).round().clip(1, 5).astype(int)
+    rfm["M"] = (1 + rfm["monetary"].rank(method="average", pct=True) * 4).round().clip(1, 5).astype(int)
+
+    def assign_segment(row):
+        r, f, m = row["R"], row["F"], row["M"]
+        if r >= 4 and f >= 4 and m >= 4:
+            return "Champions"
+        if f >= 4 and r >= 3:
+            return "Loyal Customers"
+        if r >= 4 and f >= 2:
+            return "Potential Loyalists"
+        if r <= 2 and f >= 3:
+            return "At Risk"
+        if r <= 2 and f <= 2:
+            return "Hibernating"
+        return "Needs Attention"
+
+    rfm["segment"] = rfm.apply(assign_segment, axis=1)
+
+    summary = rfm.groupby("segment").agg(
+        customers=("customer_id", "count"),
+        avg_recency=("recency", "mean"),
+        avg_frequency=("frequency", "mean"),
+        avg_monetary=("monetary", "mean")
+    ).reset_index().sort_values("customers", ascending=False)
+
+    sample = rfm.sort_values("monetary", ascending=False).head(20)
+    return {
+        "totals": {
+            "customers": int(len(rfm)),
+            "average_recency_days": float(rfm["recency"].mean()),
+            "average_frequency": float(rfm["frequency"].mean()),
+            "total_monetary": float(rfm["monetary"].sum())
+        },
+        "segment_summary": summary.round(2).to_dict(orient="records"),
+        "customer_sample": sample[["customer_id", "segment", "recency", "frequency", "monetary"]].round(2).to_dict(orient="records")
+    }
